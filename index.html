@@ -698,7 +698,10 @@
     window.location.replace("https://www.google.com/search?q=clima+rosario");
   }
   document.getElementById("salir").addEventListener("click", salir);
-  document.addEventListener("keydown", function(e){ if(e.key === "Escape") salir(); });
+  // Esc: el navegador usa esa tecla para frenar cualquier carga en curso,
+  // así que la salida se dispara al soltarla (keyup) y no al apretarla.
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") e.preventDefault(); });
+  document.addEventListener("keyup", function(e){ if(e.key === "Escape"){ e.preventDefault(); salir(); } });
 
   // Si se llega a una sección desplegable desde el menú, abrirla
   function abrirDesdeHash(){
