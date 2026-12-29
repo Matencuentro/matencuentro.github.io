@@ -128,6 +128,15 @@
 
   footer{margin-top:48px;padding:28px 0 40px;border-top:1px solid var(--borde);color:var(--gris);font-size:15px}
   footer a{font-weight:600}
+
+  /* Cuadradito de actualidad: chico, en una sola línea */
+  .caja-posteos{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    background:var(--yerba-claro);border-left:3px solid var(--yerba);border-radius:10px;padding:8px 14px;margin-top:16px;font-size:15px}
+  .caja-posteos span{font-weight:600;color:var(--yerba)}
+  .caja-posteos a{font-weight:600;text-decoration:none;white-space:nowrap}
+  @media (min-width:1180px){
+    .caja-posteos{position:fixed;top:120px;left:calc(50% + 400px);width:180px;margin:0}
+  }
 </style>
 </head>
 <body>
@@ -150,9 +159,10 @@
 <nav aria-label="Secciones">
   <div class="wrap">
     <ul>
+      <li><a href="#teoria">Feminismo</a></li>
       <li><a href="#recursos">Dónde acudir</a></li>
       <li><a href="#buzon">Buzón anónimo</a></li>
-      <li><a href="#teoria">Feminismo</a></li>
+      <li><a href="actualidad.html">Actualidad</a></li>
     </ul>
   </div>
 </nav>
@@ -168,98 +178,17 @@
     </div>
   </div>
 
-  <section id="recursos">
-    <h2>Dónde acudir en la zona</h2>
-    <p class="intro">Instituciones de Pueblo Esther y la región que brindan orientación, atención y acceso a la justicia ante situaciones de violencia por motivos de género.</p>
-
-    <div class="filtros" role="group" aria-label="Filtrar por tema">
-      <button type="button" data-filtro="todos" aria-pressed="true">Todos</button>
-      <button type="button" data-filtro="violencia" aria-pressed="false">Violencia</button>
-      <button type="button" data-filtro="salud" aria-pressed="false">Salud</button>
-      <button type="button" data-filtro="legal" aria-pressed="false">Legal</button>
-    </div>
-
-    <div class="recursos" id="lista-recursos">
-      <!-- Para sumar un recurso, copiá un bloque <article> y cambiá data-temas -->
-      <article class="recurso" data-temas="violencia legal">
-        <div class="etiquetas"><span class="etiqueta">Violencia</span><span class="etiqueta">Legal</span></div>
-        <h3>Centro Territorial de Denuncias N.º 27 · Pueblo Esther</h3>
-        <p>Espacio provincial alternativo a la comisaría para realizar denuncias, con atención personalizada. Recibe denuncias por delitos en contexto de violencia por motivos de género, que se envían en forma online a la fiscalía correspondiente.</p>
-        <p>📍 Colectora J. B. Alberdi 1374 · 🕒 Lunes a viernes de 8 a 14 h</p>
-        <div class="acciones">
-          <a href="tel:+543402499049">Llamar (int. 243)</a>
-          <a href="mailto:ctdpuebloesther@santafe.gov.ar">Enviar un correo</a>
-          <a href="https://maps.google.com/?q=Colectora+Juan+Bautista+Alberdi+1374,+Pueblo+Esther,+Santa+Fe" target="_blank" rel="noopener">Cómo llegar</a>
-        </div>
-      </article>
-
-      <article class="recurso" data-temas="violencia legal">
-        <div class="etiquetas"><span class="etiqueta">Violencia</span><span class="etiqueta">Legal</span></div>
-        <h3>Subcomisaría 15.ª · Pueblo Esther</h3>
-        <p>Toda dependencia policial está obligada a recibir tu denuncia. Podés concurrir con una persona de confianza. Pueblo Esther no cuenta con Comisaría de la Mujer.</p>
-        <p>📍 Av. Juan Domingo Perón 2001</p>
-        <div class="acciones">
-          <a href="tel:+543402499015">Llamar (03402) 499015</a>
-          <a href="tel:911">Emergencias 911</a>
-          <a href="https://maps.google.com/?q=Av.+Juan+Domingo+Per%C3%B3n+2001,+Pueblo+Esther,+Santa+Fe" target="_blank" rel="noopener">Cómo llegar</a>
-        </div>
-      </article>
-
-      <article class="recurso" data-temas="violencia legal">
-        <div class="etiquetas"><span class="etiqueta">Violencia</span><span class="etiqueta">Legal</span></div>
-        <h3>Denuncia en línea · Ministerio Público de la Acusación</h3>
-        <p>Permite iniciar una denuncia penal desde el celular o la computadora, sin trasladarte, y adjuntar fotos, audios y videos como prueba.</p>
-        <div class="acciones">
-          <a href="https://mpa.santafe.gov.ar/denuncias" target="_blank" rel="noopener noreferrer">Iniciar denuncia</a>
-        </div>
-      </article>
-
-      <article class="recurso" data-temas="violencia">
-        <div class="etiquetas"><span class="etiqueta">Violencia</span></div>
-        <h3>Área local de género · Municipalidad de Pueblo Esther</h3>
-        <p>Depende de la Secretaría de Educación y Políticas Sociales. Brinda orientación y acompañamiento a personas en situación de violencia por motivos de género, en el marco del Protocolo de Actuación ante Situaciones de Violencia de Género.</p>
-        <p>📍 <span class="completar">Dirección</span> · 🕒 <span class="completar">Horarios</span></p>
-      </article>
-
-      <article class="recurso" data-temas="salud">
-        <div class="etiquetas"><span class="etiqueta">Salud</span></div>
-        <h3>SAMCo Pueblo Esther</h3>
-        <p>Efector público de atención primaria de la salud. Podés consultar por salud sexual y reproductiva, métodos anticonceptivos e interrupción voluntaria y legal del embarazo (IVE/ILE).</p>
-        <p>📍 San Luis 2126, esquina Colombia · 📞 <span class="completar">Teléfono</span></p>
-        <div class="acciones">
-          <a href="https://maps.google.com/?q=San+Luis+2126,+Pueblo+Esther,+Santa+Fe" target="_blank" rel="noopener">Cómo llegar</a>
-        </div>
-      </article>
-
-      <article class="recurso" data-temas="legal violencia">
-        <div class="etiquetas"><span class="etiqueta">Legal</span><span class="etiqueta">Violencia</span></div>
-        <h3>Centro de Asistencia Judicial (CAJ) · Rosario</h3>
-        <p>Organismo provincial que garantiza el acceso a la justicia de víctimas y testigos de delitos. Brinda atención interdisciplinaria, informa sobre derechos y vías institucionales para hacerlos valer, y ofrece asistencia técnica para constituirse como parte querellante.</p>
-        <p>📍 Corrientes 2114, Rosario</p>
-        <div class="acciones">
-          <a href="tel:08005558632">Línea gratuita 0800-555-8632</a>
-          <a href="tel:+543414728162">Llamar (0341) 472-8162</a>
-          <a href="mailto:cajrosario@santafe.gov.ar">Enviar un correo</a>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section id="buzon">
-    <div class="buzon">
-      <h2>Buzón anónimo</h2>
-      <p>¿Tenés una pregunta que no te animás a hacer en voz alta? ¿Un tema que querés que tratemos en un encuentro? Escribinos. <strong>No pedimos nombre ni mail.</strong></p>
-      <div class="aviso">Este buzón no es un canal de emergencia y no lo leemos todos los días. Si estás atravesando una situación de violencia, no esperes nuestra respuesta: llamá al <a href="tel:144"><strong>144</strong></a>.</div>
-      <a class="boton" href="https://forms.gle/6FkCGXRxXhwSnwD96" target="_blank" rel="noopener noreferrer">Escribir al buzón</a>
-    </div>
-  </section>
+  <aside class="caja-posteos" aria-label="Actualidad">
+    <span>📌 Actualidad</span>
+    <a href="actualidad.html">Ver →</a>
+  </aside>
 
   <section id="teoria">
     <h2>Para entender el feminismo</h2>
-    <p class="intro">Lo básico que no queremos que se pierda. Tocá cada tema para abrirlo: podés tener varios abiertos a la vez.</p>
+    <p class="intro">Conceptos centrales para comprender el feminismo, sus luchas y los derechos conquistados. Tocá cada tema para desplegarlo.</p>
     <div class="desplegables">
       <details class="bloque" id="teoria-que-es-el-feminismo">
-        <summary><span>¿Qué es el feminismo?<small>Lo básico, sin vueltas</small></span></summary>
+        <summary><span>¿Qué es el feminismo?<small>Definición y principios</small></span></summary>
         <div class="bloque-cuerpo">
           <details class="tema">
             <summary>Qué significa</summary>
@@ -656,6 +585,92 @@
 </ul></div>
         </div>
       </details>
+    </div>
+  </section>
+
+  <section id="recursos">
+    <h2>Dónde acudir en la zona</h2>
+    <p class="intro">Instituciones de Pueblo Esther y la región que brindan orientación, atención y acceso a la justicia ante situaciones de violencia por motivos de género.</p>
+
+    <div class="filtros" role="group" aria-label="Filtrar por tema">
+      <button type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+      <button type="button" data-filtro="violencia" aria-pressed="false">Violencia</button>
+      <button type="button" data-filtro="salud" aria-pressed="false">Salud</button>
+      <button type="button" data-filtro="legal" aria-pressed="false">Legal</button>
+    </div>
+
+    <div class="recursos" id="lista-recursos">
+      <!-- Para sumar un recurso, copiá un bloque <article> y cambiá data-temas -->
+      <article class="recurso" data-temas="violencia legal">
+        <div class="etiquetas"><span class="etiqueta">Violencia</span><span class="etiqueta">Legal</span></div>
+        <h3>Centro Territorial de Denuncias N.º 27 · Pueblo Esther</h3>
+        <p>Espacio provincial alternativo a la comisaría para realizar denuncias, con atención personalizada. Recibe denuncias por delitos en contexto de violencia por motivos de género, que se envían en forma online a la fiscalía correspondiente.</p>
+        <p>📍 Colectora J. B. Alberdi 1374 · 🕒 Lunes a viernes de 8 a 14 h</p>
+        <div class="acciones">
+          <a href="tel:+543402499049">Llamar (int. 243)</a>
+          <a href="mailto:ctdpuebloesther@santafe.gov.ar">Enviar un correo</a>
+          <a href="https://maps.google.com/?q=Colectora+Juan+Bautista+Alberdi+1374,+Pueblo+Esther,+Santa+Fe" target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+      </article>
+
+      <article class="recurso" data-temas="violencia legal">
+        <div class="etiquetas"><span class="etiqueta">Violencia</span><span class="etiqueta">Legal</span></div>
+        <h3>Subcomisaría 15.ª · Pueblo Esther</h3>
+        <p>Toda dependencia policial está obligada a recibir tu denuncia. Podés concurrir con una persona de confianza. Pueblo Esther no cuenta con Comisaría de la Mujer.</p>
+        <p>📍 Av. Juan Domingo Perón 2001</p>
+        <div class="acciones">
+          <a href="tel:+543402499015">Llamar (03402) 499015</a>
+          <a href="tel:911">Emergencias 911</a>
+          <a href="https://maps.google.com/?q=Av.+Juan+Domingo+Per%C3%B3n+2001,+Pueblo+Esther,+Santa+Fe" target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+      </article>
+
+      <article class="recurso" data-temas="violencia legal">
+        <div class="etiquetas"><span class="etiqueta">Violencia</span><span class="etiqueta">Legal</span></div>
+        <h3>Denuncia en línea · Ministerio Público de la Acusación</h3>
+        <p>Permite iniciar una denuncia penal desde el celular o la computadora, sin trasladarte, y adjuntar fotos, audios y videos como prueba.</p>
+        <div class="acciones">
+          <a href="https://mpa.santafe.gov.ar/denuncias" target="_blank" rel="noopener noreferrer">Iniciar denuncia</a>
+        </div>
+      </article>
+
+      <article class="recurso" data-temas="violencia">
+        <div class="etiquetas"><span class="etiqueta">Violencia</span></div>
+        <h3>Área local de género · Municipalidad de Pueblo Esther</h3>
+        <p>Depende de la Secretaría de Educación y Políticas Sociales. Brinda orientación y acompañamiento a personas en situación de violencia por motivos de género, en el marco del Protocolo de Actuación ante Situaciones de Violencia de Género.</p>
+        <p>📍 <span class="completar">Dirección</span> · 🕒 <span class="completar">Horarios</span></p>
+      </article>
+
+      <article class="recurso" data-temas="salud">
+        <div class="etiquetas"><span class="etiqueta">Salud</span></div>
+        <h3>SAMCo Pueblo Esther</h3>
+        <p>Efector público de atención primaria de la salud. Podés consultar por salud sexual y reproductiva, métodos anticonceptivos e interrupción voluntaria y legal del embarazo (IVE/ILE).</p>
+        <p>📍 San Luis 2126, esquina Colombia · 📞 <span class="completar">Teléfono</span></p>
+        <div class="acciones">
+          <a href="https://maps.google.com/?q=San+Luis+2126,+Pueblo+Esther,+Santa+Fe" target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+      </article>
+
+      <article class="recurso" data-temas="legal violencia">
+        <div class="etiquetas"><span class="etiqueta">Legal</span><span class="etiqueta">Violencia</span></div>
+        <h3>Centro de Asistencia Judicial (CAJ) · Rosario</h3>
+        <p>Organismo provincial que garantiza el acceso a la justicia de víctimas y testigos de delitos. Brinda atención interdisciplinaria, informa sobre derechos y vías institucionales para hacerlos valer, y ofrece asistencia técnica para constituirse como parte querellante.</p>
+        <p>📍 Corrientes 2114, Rosario</p>
+        <div class="acciones">
+          <a href="tel:08005558632">Línea gratuita 0800-555-8632</a>
+          <a href="tel:+543414728162">Llamar (0341) 472-8162</a>
+          <a href="mailto:cajrosario@santafe.gov.ar">Enviar un correo</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="buzon">
+    <div class="buzon">
+      <h2>Buzón anónimo</h2>
+      <p>¿Tenés una pregunta que no te animás a hacer en voz alta? ¿Un tema que querés que tratemos en un encuentro? Escribinos. <strong>No pedimos nombre ni mail.</strong></p>
+      <div class="aviso">Este buzón no es un canal de emergencia y no lo leemos todos los días. Si estás atravesando una situación de violencia, no esperes nuestra respuesta: llamá al <a href="tel:144"><strong>144</strong></a>.</div>
+      <a class="boton" href="https://forms.gle/6FkCGXRxXhwSnwD96" target="_blank" rel="noopener noreferrer">Escribir al buzón</a>
     </div>
   </section>
 
