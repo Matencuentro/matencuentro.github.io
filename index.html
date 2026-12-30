@@ -130,12 +130,12 @@
   footer a{font-weight:600}
 
   /* Cuadradito de actualidad: chico, en una sola línea */
-  .caja-posteos{display:flex;align-items:center;justify-content:space-between;gap:12px;
-    background:var(--yerba-claro);border-left:3px solid var(--yerba);border-radius:10px;padding:8px 14px;margin-top:16px;font-size:15px}
-  .caja-posteos span{font-weight:600;color:var(--yerba)}
-  .caja-posteos a{font-weight:600;text-decoration:none;white-space:nowrap}
+  .caja-posteos{display:block;width:fit-content;background:var(--yerba-claro);border-left:3px solid var(--yerba);
+    border-radius:10px;padding:8px 14px;margin-top:16px;font-size:15px;white-space:nowrap}
+  .caja-posteos a{font-weight:600;text-decoration:none;color:var(--yerba)}
+  .caja-posteos a:hover{text-decoration:underline}
   @media (min-width:1180px){
-    .caja-posteos{position:fixed;top:120px;left:calc(50% + 400px);width:180px;margin:0}
+    .caja-posteos{position:fixed;top:120px;left:calc(50% + 400px);margin:0}
   }
 </style>
 </head>
@@ -179,8 +179,7 @@
   </div>
 
   <aside class="caja-posteos" aria-label="Actualidad">
-    <span>📌 Actualidad</span>
-    <a href="actualidad.html">Ver →</a>
+    <a href="actualidad.html">📌 Actualidad →</a>
   </aside>
 
   <section id="teoria">
